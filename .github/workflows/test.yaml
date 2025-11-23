@@ -11,6 +11,7 @@ on:
 jobs:
   test_grammar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -23,3 +24,5 @@ jobs:
 
       - name: Run Tree-sitter Tests
         run: tree-sitter test
+        env:
+          CFLAGS: -O0
