@@ -2143,6 +2143,10 @@
           "named": true
         },
         {
+          "type": "tablesample_expression",
+          "named": true
+        },
+        {
           "type": "unnest_expression",
           "named": true
         },
@@ -3000,6 +3004,10 @@
             "named": true
           },
           {
+            "type": "tablesample_expression",
+            "named": true
+          },
+          {
             "type": "unnest_expression",
             "named": true
           },
@@ -3039,6 +3047,10 @@
           },
           {
             "type": "table_alias",
+            "named": true
+          },
+          {
+            "type": "tablesample_expression",
             "named": true
           },
           {
@@ -5212,6 +5224,10 @@
             "named": true
           },
           {
+            "type": "tablesample_expression",
+            "named": true
+          },
+          {
             "type": "unnest_expression",
             "named": true
           }
@@ -5232,6 +5248,40 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "tablesample_expression",
+    "named": true,
+    "fields": {
+      "size": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number_literal",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "backtick_identifier",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_table_name",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -7050,6 +7100,10 @@
     "named": false
   },
   {
+    "type": "PERCENT",
+    "named": false
+  },
+  {
     "type": "PIVOT",
     "named": false
   },
@@ -7122,7 +7176,15 @@
     "named": false
   },
   {
+    "type": "SYSTEM",
+    "named": false
+  },
+  {
     "type": "TABLE",
+    "named": false
+  },
+  {
+    "type": "TABLESAMPLE",
     "named": false
   },
   {

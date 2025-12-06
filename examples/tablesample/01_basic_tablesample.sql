@@ -1,0 +1,5 @@
+-- Basic TABLESAMPLE with SYSTEM
+SELECT * FROM dataset.large_table TABLESAMPLE SYSTEM (10 PERCENT)
+
+-- TABLESAMPLE with specific row count
+SELECT * FROM users TABLESAMPLE SYSTEM (1000 ROWS)
