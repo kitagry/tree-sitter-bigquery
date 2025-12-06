@@ -251,6 +251,56 @@
                   },
                   "named": false,
                   "value": "ALL"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "AS",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "AS"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "STRUCT",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "STRUCT"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "AS",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "AS"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "VALUE",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "VALUE"
+                    }
+                  ]
                 }
               ]
             },
@@ -368,6 +418,10 @@
         {
           "type": "SYMBOL",
           "name": "unpivot_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tablesample_expression"
         },
         {
           "type": "SYMBOL",
@@ -1733,6 +1787,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "tablesample_expression"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "qualified_table_name"
               }
             ]
@@ -1969,6 +2027,24 @@
           "value": "WITH"
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "RECURSIVE",
+                "flags": "i"
+              },
+              "named": false,
+              "value": "RECURSIVE"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SEQ",
           "members": [
             {
@@ -2021,8 +2097,21 @@
           "value": "("
         },
         {
-          "type": "SYMBOL",
-          "name": "select_statement"
+          "type": "FIELD",
+          "name": "query",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "set_operation"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "select_statement"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",
@@ -2264,6 +2353,93 @@
         {
           "type": "SYMBOL",
           "name": "_expression"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "tablesample_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "table",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "qualified_table_name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "backtick_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            ]
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "TABLESAMPLE",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "TABLESAMPLE"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "SYSTEM",
+            "flags": "i"
+          },
+          "named": false,
+          "value": "SYSTEM"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "size",
+          "content": {
+            "type": "SYMBOL",
+            "name": "number_literal"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "PERCENT",
+                "flags": "i"
+              },
+              "named": false,
+              "value": "PERCENT"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "ROWS",
+                "flags": "i"
+              },
+              "named": false,
+              "value": "ROWS"
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -5951,7 +6127,7 @@
     },
     "number_literal": {
       "type": "PATTERN",
-      "value": "\\d+"
+      "value": "\\d+(\\.\\d+)?"
     },
     "string_literal": {
       "type": "CHOICE",

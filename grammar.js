@@ -55,7 +55,12 @@ module.exports = grammar({
 
     select_clause: $ => seq(
       kw('SELECT'),
-      optional(choice(kw('DISTINCT'), kw('ALL'))),
+      optional(choice(
+        kw('DISTINCT'),
+        kw('ALL'),
+        seq(kw('AS'), kw('STRUCT')),
+        seq(kw('AS'), kw('VALUE'))
+      )),
       prec.right(
         seq(
           $.select_item,
@@ -83,6 +88,7 @@ module.exports = grammar({
       $.unnest_expression,
       $.pivot_expression,
       $.unpivot_expression,
+      $.tablesample_expression,
       $.qualified_table_name,
       $.backtick_identifier,
       $.identifier
@@ -266,6 +272,7 @@ module.exports = grammar({
         $.backtick_identifier,
         $.subquery,
         $.unnest_expression,
+        $.tablesample_expression,
         $.qualified_table_name
       )),
       optional(kw('AS')),
@@ -326,6 +333,7 @@ module.exports = grammar({
 
     with_clause: $ => seq(
       kw('WITH'),
+      optional(kw('RECURSIVE')),
       commaSep1($.cte)
     ),
 
@@ -333,7 +341,7 @@ module.exports = grammar({
       field('name', $.identifier),
       kw('AS'),
       '(',
-      $.select_statement,
+      field('query', choice($.set_operation, $.select_statement)),
       ')'
     ),
 
@@ -375,6 +383,21 @@ module.exports = grammar({
       kw('UNNEST'),
       '(',
       $._expression,
+      ')'
+    ),
+
+    // TABLESAMPLE expression
+    tablesample_expression: $ => seq(
+      field('table', choice(
+        $.qualified_table_name,
+        $.backtick_identifier,
+        $.identifier
+      )),
+      kw('TABLESAMPLE'),
+      kw('SYSTEM'),
+      '(',
+      field('size', $.number_literal),
+      choice(kw('PERCENT'), kw('ROWS')),
       ')'
     ),
 
@@ -957,7 +980,7 @@ module.exports = grammar({
       kw('MICROSECOND')
     ),
 
-    number_literal: $ => /\d+/,
+    number_literal: $ => /\d+(\.\d+)?/,
 
     string_literal: $ => choice(
       seq("'", /[^']*/, "'"),

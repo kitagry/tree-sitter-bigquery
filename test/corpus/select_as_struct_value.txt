@@ -1,0 +1,174 @@
+================================================================================
+SELECT AS STRUCT basic
+================================================================================
+
+SELECT AS STRUCT 1 AS a, 2 AS b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (alias
+          (number_literal)
+          alias: (identifier)))
+      (select_item
+        (alias
+          (number_literal)
+          alias: (identifier))))))
+
+================================================================================
+SELECT AS STRUCT with FROM
+================================================================================
+
+SELECT AS STRUCT id, name FROM users
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (identifier))
+      (select_item (identifier)))
+    (from_clause
+      (identifier))))
+
+================================================================================
+SELECT AS STRUCT with WHERE and GROUP BY
+================================================================================
+
+SELECT AS STRUCT user_id, COUNT(*) AS order_count
+FROM orders
+WHERE status = 'completed'
+GROUP BY user_id
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (identifier))
+      (select_item
+        (alias
+          (function_call
+            name: (identifier)
+            arguments: (star))
+          alias: (identifier))))
+    (from_clause
+      (identifier))
+    (where_clause
+      (binary_expression
+        left: (identifier)
+        right: (string_literal)))
+    (group_by_clause
+      (identifier))))
+
+================================================================================
+SELECT AS VALUE basic
+================================================================================
+
+SELECT AS VALUE 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (number_literal)))))
+
+================================================================================
+SELECT AS VALUE with expression
+================================================================================
+
+SELECT AS VALUE COUNT(*) FROM users
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (function_call
+          name: (identifier)
+          arguments: (star))))
+    (from_clause
+      (identifier))))
+
+================================================================================
+SELECT AS VALUE with WHERE
+================================================================================
+
+SELECT AS VALUE name FROM users WHERE id = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (identifier)))
+    (from_clause
+      (identifier))
+    (where_clause
+      (binary_expression
+        left: (identifier)
+        right: (number_literal)))))
+
+================================================================================
+SELECT AS STRUCT with JOIN
+================================================================================
+
+SELECT AS STRUCT u.id, u.name
+FROM users u
+JOIN orders o ON u.id = o.user_id
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier)))
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier))))
+    (from_clause
+      (join_expression
+        left: (table_alias
+          table: (identifier)
+          alias: (identifier))
+        right: (table_alias
+          table: (identifier)
+          alias: (identifier))
+        (on_clause
+          (binary_expression
+            left: (field_access
+              object: (identifier)
+              field: (identifier))
+            right: (field_access
+              object: (identifier)
+              field: (identifier))))))))
+
+================================================================================
+SELECT AS STRUCT in subquery
+================================================================================
+
+SELECT * FROM (SELECT AS STRUCT id, name FROM users)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (subquery
+        (select_statement
+          (select_clause
+            (select_item (identifier))
+            (select_item (identifier)))
+          (from_clause
+            (identifier)))))))

@@ -1,0 +1,161 @@
+================================================================================
+TABLESAMPLE with PERCENT
+================================================================================
+
+SELECT * FROM users TABLESAMPLE SYSTEM (10 PERCENT)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (tablesample_expression
+        table: (identifier)
+        size: (number_literal)))))
+
+================================================================================
+TABLESAMPLE with ROWS
+================================================================================
+
+SELECT * FROM dataset.table_name TABLESAMPLE SYSTEM (1000 ROWS)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (tablesample_expression
+        table: (qualified_table_name
+          (identifier)
+          (identifier))
+        size: (number_literal)))))
+
+================================================================================
+TABLESAMPLE with WHERE clause
+================================================================================
+
+SELECT id, name FROM orders TABLESAMPLE SYSTEM (5 PERCENT) WHERE status = 'active'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (identifier))
+      (select_item (identifier)))
+    (from_clause
+      (tablesample_expression
+        table: (identifier)
+        size: (number_literal)))
+    (where_clause
+      (binary_expression
+        left: (identifier)
+        right: (string_literal)))))
+
+================================================================================
+TABLESAMPLE with table alias (AS)
+================================================================================
+
+SELECT t.id FROM users TABLESAMPLE SYSTEM (1 PERCENT) AS t
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier))))
+    (from_clause
+      (table_alias
+        table: (tablesample_expression
+          table: (identifier)
+          size: (number_literal))
+        alias: (identifier)))))
+
+================================================================================
+TABLESAMPLE with table alias (no AS)
+================================================================================
+
+SELECT t.value FROM measurements TABLESAMPLE SYSTEM (5000 ROWS) t
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier))))
+    (from_clause
+      (table_alias
+        table: (tablesample_expression
+          table: (identifier)
+          size: (number_literal))
+        alias: (identifier)))))
+
+================================================================================
+TABLESAMPLE in JOIN
+================================================================================
+
+SELECT u.name, o.amount
+FROM users u
+JOIN orders TABLESAMPLE SYSTEM (10 PERCENT) o ON u.id = o.user_id
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier)))
+      (select_item
+        (field_access
+          object: (identifier)
+          field: (identifier))))
+    (from_clause
+      (join_expression
+        left: (table_alias
+          table: (identifier)
+          alias: (identifier))
+        right: (table_alias
+          table: (tablesample_expression
+            table: (identifier)
+            size: (number_literal))
+          alias: (identifier))
+        (on_clause
+          (binary_expression
+            left: (field_access
+              object: (identifier)
+              field: (identifier))
+            right: (field_access
+              object: (identifier)
+              field: (identifier))))))))
+
+================================================================================
+TABLESAMPLE with qualified table name
+================================================================================
+
+SELECT * FROM project.dataset.table TABLESAMPLE SYSTEM (0.1 PERCENT)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (tablesample_expression
+        table: (qualified_table_name
+          (identifier)
+          (identifier)
+          (identifier))
+        size: (number_literal)))))
