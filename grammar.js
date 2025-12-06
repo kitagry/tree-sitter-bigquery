@@ -55,7 +55,12 @@ module.exports = grammar({
 
     select_clause: $ => seq(
       kw('SELECT'),
-      optional(choice(kw('DISTINCT'), kw('ALL'))),
+      optional(choice(
+        kw('DISTINCT'),
+        kw('ALL'),
+        seq(kw('AS'), kw('STRUCT')),
+        seq(kw('AS'), kw('VALUE'))
+      )),
       prec.right(
         seq(
           $.select_item,

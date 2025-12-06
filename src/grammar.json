@@ -251,6 +251,56 @@
                   },
                   "named": false,
                   "value": "ALL"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "AS",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "AS"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "STRUCT",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "STRUCT"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "AS",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "AS"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "VALUE",
+                        "flags": "i"
+                      },
+                      "named": false,
+                      "value": "VALUE"
+                    }
+                  ]
                 }
               ]
             },
