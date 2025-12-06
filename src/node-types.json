@@ -1518,17 +1518,21 @@
             "named": true
           }
         ]
+      },
+      "query": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "select_statement",
+            "named": true
+          },
+          {
+            "type": "set_operation",
+            "named": true
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "select_statement",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -7059,6 +7063,10 @@
   },
   {
     "type": "RANGE",
+    "named": false
+  },
+  {
+    "type": "RECURSIVE",
     "named": false
   },
   {

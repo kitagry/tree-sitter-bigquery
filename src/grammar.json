@@ -1969,6 +1969,24 @@
           "value": "WITH"
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": "RECURSIVE",
+                "flags": "i"
+              },
+              "named": false,
+              "value": "RECURSIVE"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "SEQ",
           "members": [
             {
@@ -2021,8 +2039,21 @@
           "value": "("
         },
         {
-          "type": "SYMBOL",
-          "name": "select_statement"
+          "type": "FIELD",
+          "name": "query",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "set_operation"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "select_statement"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",

@@ -137,7 +137,7 @@ SELECT * FROM active_users
     (with_clause
       (cte
         name: (identifier)
-        (select_statement
+        query: (select_statement
           (select_clause
             (select_item
               (star)))
@@ -169,7 +169,7 @@ SELECT * FROM users_cte JOIN orders_cte ON users_cte.id = orders_cte.user_id
     (with_clause
       (cte
         name: (identifier)
-        (select_statement
+        query: (select_statement
           (select_clause
             (select_item
               (star)))
@@ -177,7 +177,7 @@ SELECT * FROM users_cte JOIN orders_cte ON users_cte.id = orders_cte.user_id
             (identifier))))
       (cte
         name: (identifier)
-        (select_statement
+        query: (select_statement
           (select_clause
             (select_item
               (star)))

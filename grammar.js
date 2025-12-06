@@ -326,6 +326,7 @@ module.exports = grammar({
 
     with_clause: $ => seq(
       kw('WITH'),
+      optional(kw('RECURSIVE')),
       commaSep1($.cte)
     ),
 
@@ -333,7 +334,7 @@ module.exports = grammar({
       field('name', $.identifier),
       kw('AS'),
       '(',
-      $.select_statement,
+      field('query', choice($.set_operation, $.select_statement)),
       ')'
     ),
 

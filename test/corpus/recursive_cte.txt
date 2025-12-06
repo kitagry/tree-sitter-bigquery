@@ -1,0 +1,226 @@
+================================================================================
+Basic recursive CTE
+================================================================================
+
+WITH RECURSIVE numbers AS (
+  SELECT 1 AS n
+  UNION ALL
+  SELECT n + 1 FROM numbers WHERE n < 10
+)
+SELECT * FROM numbers
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (with_clause
+      (cte
+        name: (identifier)
+        query: (set_operation
+          (select_statement
+            (select_clause
+              (select_item
+                (alias
+                  (number_literal)
+                  alias: (identifier)))))
+          (select_statement
+            (select_clause
+              (select_item
+                (binary_expression
+                  left: (identifier)
+                  right: (number_literal))))
+            (from_clause
+              (identifier))
+            (where_clause
+              (binary_expression
+                left: (identifier)
+                right: (number_literal)))))))
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (identifier))))
+
+================================================================================
+Recursive CTE with employee hierarchy
+================================================================================
+
+WITH RECURSIVE employee_hierarchy AS (
+  SELECT id, name, manager_id
+  FROM employees
+  WHERE manager_id IS NULL
+  UNION ALL
+  SELECT e.id, e.name, e.manager_id
+  FROM employees e
+  INNER JOIN employee_hierarchy eh ON e.manager_id = eh.id
+)
+SELECT * FROM employee_hierarchy
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (with_clause
+      (cte
+        name: (identifier)
+        query: (set_operation
+          (select_statement
+            (select_clause
+              (select_item (identifier))
+              (select_item (identifier))
+              (select_item (identifier)))
+            (from_clause
+              (identifier))
+            (where_clause
+              (is_null_expression
+                (identifier))))
+          (select_statement
+            (select_clause
+              (select_item (field_access object: (identifier) field: (identifier)))
+              (select_item (field_access object: (identifier) field: (identifier)))
+              (select_item (field_access object: (identifier) field: (identifier))))
+            (from_clause
+              (join_expression
+                left: (table_alias table: (identifier) alias: (identifier))
+                right: (table_alias table: (identifier) alias: (identifier))
+                (on_clause
+                  (binary_expression
+                    left: (field_access object: (identifier) field: (identifier))
+                    right: (field_access object: (identifier) field: (identifier))))))))))
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (identifier))))
+
+================================================================================
+Multiple recursive CTEs
+================================================================================
+
+WITH RECURSIVE
+  numbers AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1 FROM numbers WHERE n < 5
+  ),
+  squares AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1 FROM squares WHERE n < 5
+  )
+SELECT * FROM numbers
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (with_clause
+      (cte
+        name: (identifier)
+        query: (set_operation
+          (select_statement
+            (select_clause
+              (select_item
+                (alias
+                  (number_literal)
+                  alias: (identifier)))))
+          (select_statement
+            (select_clause
+              (select_item
+                (binary_expression
+                  left: (identifier)
+                  right: (number_literal))))
+            (from_clause
+              (identifier))
+            (where_clause
+              (binary_expression
+                left: (identifier)
+                right: (number_literal))))))
+      (cte
+        name: (identifier)
+        query: (set_operation
+          (select_statement
+            (select_clause
+              (select_item
+                (alias
+                  (number_literal)
+                  alias: (identifier)))))
+          (select_statement
+            (select_clause
+              (select_item
+                (binary_expression
+                  left: (identifier)
+                  right: (number_literal))))
+            (from_clause
+              (identifier))
+            (where_clause
+              (binary_expression
+                left: (identifier)
+                right: (number_literal)))))))
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (identifier))))
+
+================================================================================
+Recursive CTE with complex query
+================================================================================
+
+WITH RECURSIVE category_path AS (
+  SELECT id, name, parent_id, CAST(name AS STRING) AS path
+  FROM categories
+  WHERE parent_id IS NULL
+  UNION ALL
+  SELECT c.id, c.name, c.parent_id, CONCAT(cp.path, '/', c.name)
+  FROM categories c
+  JOIN category_path cp ON c.parent_id = cp.id
+)
+SELECT * FROM category_path ORDER BY path
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (select_statement
+    (with_clause
+      (cte
+        name: (identifier)
+        query: (set_operation
+          (select_statement
+            (select_clause
+              (select_item (identifier))
+              (select_item (identifier))
+              (select_item (identifier))
+              (select_item
+                (alias
+                  (cast_expression
+                    (identifier)
+                    (type))
+                  alias: (identifier))))
+            (from_clause
+              (identifier))
+            (where_clause
+              (is_null_expression
+                (identifier))))
+          (select_statement
+            (select_clause
+              (select_item (field_access object: (identifier) field: (identifier)))
+              (select_item (field_access object: (identifier) field: (identifier)))
+              (select_item (field_access object: (identifier) field: (identifier)))
+              (select_item
+                (function_call
+                  name: (identifier)
+                  arguments: (field_access object: (identifier) field: (identifier))
+                  arguments: (string_literal)
+                  arguments: (field_access object: (identifier) field: (identifier)))))
+            (from_clause
+              (join_expression
+                left: (table_alias table: (identifier) alias: (identifier))
+                right: (table_alias table: (identifier) alias: (identifier))
+                (on_clause
+                  (binary_expression
+                    left: (field_access object: (identifier) field: (identifier))
+                    right: (field_access object: (identifier) field: (identifier))))))))))
+    (select_clause
+      (select_item (star)))
+    (from_clause
+      (identifier))
+    (order_by_clause
+      (order_item (identifier)))))
